@@ -1,0 +1,376 @@
+:root {
+    --topbar-bg: #e5e5e5;
+    --brand-blue: #0a5293;
+    --burger-blue: #124675;
+    --hairline: #efefef;
+    --pill-topline: #bbcfe1;
+    --pill-bottomline: #e6edf4;
+    --container: 1384px;
+    --topbar-h: 110px;
+    --logo-w: 195px;
+    --logo-h: 66px;
+    --search-w: 250px;
+    --search-h: 36px;
+    --pill-w: 1384px;
+    --pill-h: 62px;
+    --pill-pad: 46px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: "Philosopher", serif;
+    background: #fff;
+    color: #000;
+}
+
+img {
+    max-width: 100%;
+}
+
+a {
+    color: inherit;
+}
+
+.header {
+    width: 100%;
+}
+
+.topbar {
+    min-height: var(--topbar-h);
+    background: var(--topbar-bg);
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid var(--hairline);
+}
+
+.topbar__inner {
+    width: min(var(--container), calc(100% - 64px));
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+}
+
+.burger {
+    width: 44px;
+    height: 44px;
+    border: 0;
+    background: transparent;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    cursor: pointer;
+    flex: 0 0 auto;
+}
+
+.burger__lines {
+    width: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.burger__lines span {
+    height: 3px;
+    background: var(--burger-blue);
+    border-radius: 999px;
+    display: block;
+}
+
+.logo-slot {
+    width: var(--logo-w);
+    height: var(--logo-h);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    margin-left: 33px;
+    flex: 0 0 auto;
+}
+
+.logo-slot img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+.topbar__spacer {
+    flex: 1;
+}
+
+.topbar__right {
+    display: flex;
+    align-items: center;
+    flex: 0 0 auto;
+}
+
+.icon-img {
+    width: 34px;
+    height: 34px;
+    display: block;
+}
+
+.search {
+    position: relative;
+    width: var(--search-w);
+    height: var(--search-h);
+    margin: 0;
+    flex: 0 0 var(--search-w);
+}
+
+.search__input {
+    width: 100%;
+    height: 100%;
+    border-radius: 999px;
+    border: 1px solid #e1e1e1;
+    background: #f7f7f7;
+    padding: 0 44px 0 14px;
+    font-size: 14px;
+    outline: none;
+    display: block;
+}
+
+.search__btn {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 24px;
+    height: 24px;
+    border: 0;
+    background: transparent;
+    padding: 0;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+}
+
+.search__btn .icon-img {
+    width: 20px;
+    height: 20px;
+}
+
+.icon-link {
+    width: 40px;
+    height: 40px;
+    display: grid;
+    place-items: center;
+    text-decoration: none;
+    flex: 0 0 auto;
+}
+
+.icon-link--eye {
+    margin-left: 24px;
+}
+
+.icon-link--acc {
+    margin-left: 16px;
+}
+
+.login {
+    margin-left: 18px;
+    font-size: 18px;
+    font-style: italic;
+    color: #000;
+    text-decoration: underline;
+    white-space: nowrap;
+    flex: 0 0 auto;
+}
+
+.subnav {
+    min-height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.subnav__list {
+    width: min(var(--container), calc(100% - 64px));
+    margin: 0 auto;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 120px;
+    font-size: 14px;
+}
+
+.subnav__list a {
+    color: #000;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.mainnav {
+    padding: 0 0 22px;
+}
+
+.pill {
+    width: min(var(--pill-w), calc(100% - 64px));
+    min-height: var(--pill-h);
+    margin: 0 auto;
+    border-radius: 999px;
+    background: var(--brand-blue);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+}
+
+.pill::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 1px;
+    background: var(--pill-topline);
+}
+
+.pill::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 1px;
+    background: var(--pill-bottomline);
+}
+
+.pill__list {
+    width: 100%;
+    padding: 0 var(--pill-pad);
+    margin: 0;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.pill__list a {
+    color: #fff;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 24px;
+    line-height: 1;
+    white-space: nowrap;
+}
+
+@media (max-width: 1200px) {
+    :root {
+        --search-w: 220px;
+    }
+
+    .subnav__list {
+        gap: 56px;
+    }
+
+    .pill__list a {
+        font-size: 20px;
+    }
+}
+
+@media (max-width: 920px) {
+    .topbar {
+        padding: 14px 0;
+    }
+
+    .topbar__inner {
+        width: calc(100% - 32px);
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .topbar__spacer {
+        display: none;
+    }
+
+    .topbar__right {
+        width: 100%;
+        justify-content: flex-end;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .search {
+        width: 100%;
+        max-width: 250px;
+        flex: 0 0 100%;
+    }
+
+    .subnav__list {
+        width: calc(100% - 32px);
+        gap: 20px;
+        flex-wrap: wrap;
+    }
+
+    .pill {
+        width: calc(100% - 32px);
+        min-height: auto;
+        padding: 10px 0;
+        border-radius: 24px;
+    }
+
+    .pill__list {
+        flex-wrap: wrap;
+        gap: 14px;
+        justify-content: center;
+        padding: 10px 20px;
+    }
+}
+
+@media (max-width: 560px) {
+    .topbar__inner {
+        gap: 10px;
+    }
+
+    .logo-slot {
+        width: 150px;
+        height: 52px;
+        margin-left: 12px;
+    }
+
+    .topbar__right {
+        justify-content: space-between;
+    }
+
+    .search {
+        max-width: none;
+    }
+
+    .icon-link--eye {
+        margin-left: 0;
+    }
+
+    .icon-link--acc {
+        margin-left: 0;
+    }
+
+    .login {
+        margin-left: 0;
+        font-size: 16px;
+    }
+
+    .subnav {
+        padding: 10px 0;
+    }
+
+    .subnav__list {
+        font-size: 13px;
+        gap: 12px 18px;
+    }
+
+    .pill__list a {
+        font-size: 16px;
+    }
+}
